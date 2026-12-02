@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private contact profile for a signed-in Manna Church member or visitor.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name of the member."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Email address of the member."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Optional phone number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "ChurchSettings": {
+      "title": "ChurchSettings",
+      "description": "Public church worship schedule, address, and contact configuration editable by admins.",
+      "type": "object",
+      "properties": {
+        "worshipTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Sunday worship time display string."
+        },
+        "worshipPlace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Sunday worship location display string."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250,
+          "description": "Church physical address."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Church contact phone number."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Church contact email address."
+        },
+        "transitInfo": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Public transit directions."
+        },
+        "parkingInfo": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Parking instructions."
+        },
+        "welcomeMessage": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Hero welcome message."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        },
+        "updatedBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Admin UID who updated settings."
+        }
+      },
+      "required": ["worshipTime", "worshipPlace", "address", "phone", "email", "updatedAt", "updatedBy"]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "Church news announcement, upcoming event, or weekly bulletin entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Document identifier."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["소식", "행사", "주보"],
+          "description": "Category of the news item."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "description": "Headline of the post."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Short summary for cards."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "Full content or bulletin order."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 20,
+          "description": "Publication or event date YYYY-MM-DD."
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Optional event location."
+        },
+        "scripture": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional scripture reference for bulletins."
+        },
+        "preacher": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional preacher name for bulletins."
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Admin UID who authored the item."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["id", "category", "title", "summary", "content", "date", "authorId", "createdAt", "updatedAt"]
+    },
+    "SermonResource": {
+      "title": "SermonResource",
+      "description": "Online worship sermon video and study material.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Document identifier."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "description": "Sermon title."
+        },
+        "scripture": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Bible passage."
+        },
+        "preacher": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Preacher name."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 20,
+          "description": "Worship date YYYY-MM-DD."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Sermon summary."
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional YouTube or video URL."
+        },
+        "discussionGuide": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Optional small group reflection questions."
+        },
+        "authorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Admin UID who created the sermon entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["id", "title", "scripture", "preacher", "date", "summary", "authorId", "createdAt", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Visitor contact inquiry, newcomer visit registration, or prayer request.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Document identifier."
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "UID of the authenticated user submitting the inquiry."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Submitter name."
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Email or phone number for reply."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["새가족 방문", "예배·사역 문의", "기도제목", "기타 문의"],
+          "description": "Inquiry category."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000,
+          "description": "Inquiry or prayer message content."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "responded"],
+          "description": "Processing status."
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional pastoral response note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["id", "userId", "name", "contact", "category", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private member profile isolated from public reads."
+    },
+    "/settings/church": {
+      "schema": { "$ref": "#/entities/ChurchSettings" },
+      "description": "Public church schedule, address, and contact information."
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsItem" },
+      "description": "Public church news, events, and bulletins."
+    },
+    "/sermons/{sermonId}": {
+      "schema": { "$ref": "#/entities/SermonResource" },
+      "description": "Public online worship sermons and study materials."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Private visitor inquiries and prayer requests scoped to submitter and church admins."
+    }
+  }
+}

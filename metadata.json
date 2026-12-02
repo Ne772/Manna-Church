@@ -1,0 +1,6 @@
+{
+  "name": "Manna Church",
+  "description": "처음 방문한 분도 편안하게 예배와 공동체 소식을 확인하고 방문을 신청할 수 있는 Manna Church(만나교회) 공식 홈페이지입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
